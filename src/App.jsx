@@ -15,6 +15,9 @@ import {
   MapPin,
   Menu,
   X,
+  Sparkles,
+  Plug,
+  Terminal,
 } from 'lucide-react';
 import {
   PROFILE,
@@ -662,33 +665,46 @@ export default function App() {
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
                 Competências consolidadas diretamente nos projetos desenvolvidos — combinando
-                desenvolvimento web moderno com experiência prática em operações de varejo e TI.
+                desenvolvimento web moderno, IA aplicada ao ciclo de engenharia e experiência
+                prática em operações de varejo e TI.
               </p>
             </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {SPECIALTIES.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-lg border border-[#263040] bg-[#151A22] p-6"
-                >
-                  <Code2 className="h-5 w-5 text-[#F59E0B]" />
-                  <h3 className="mt-4 text-lg font-semibold text-[#EDF2F7]">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
-                    {item.description}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#263040] pt-4">
-                    {item.tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded bg-[#0E1116] px-2 py-0.5 font-mono text-xs text-[#94A3B8]"
-                      >
-                        {tool}
-                      </span>
-                    ))}
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {SPECIALTIES.map((item) => {
+                const IconMap = {
+                  ai: Sparkles,
+                  web: Code2,
+                  pos: Plug,
+                  automation: Terminal,
+                };
+                const SpecialtyIcon = IconMap[item.id] ?? Code2;
+
+                return (
+                  <div
+                    key={item.title}
+                    className="flex flex-col justify-between rounded-lg border border-[#263040] bg-[#151A22] p-6"
+                  >
+                    <div>
+                      <SpecialtyIcon className="h-5 w-5 text-[#F59E0B]" />
+                      <h3 className="mt-4 text-lg font-semibold text-[#EDF2F7]">{item.title}</h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                        {item.description}
+                      </p>
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#263040] pt-4">
+                      {item.tools.map((tool) => (
+                        <span
+                          key={tool}
+                          className="rounded bg-[#0E1116] px-2 py-0.5 font-mono text-xs text-[#94A3B8]"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -703,8 +719,8 @@ export default function App() {
                     Vamos conversar sobre o próximo projeto
                   </h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-                    Entre em contato para projetos web, integrações com PDV, delivery próprio ou
-                    automação de processos.
+                    Entre em contato para projetos web, integrações com PDV, delivery próprio,
+                    automação de processos ou soluções com IA aplicada.
                   </p>
                 </div>
 

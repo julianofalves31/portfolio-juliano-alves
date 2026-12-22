@@ -2,7 +2,7 @@ export const PROFILE = {
   name: 'Juliano Ferreira Alves',
   shortName: 'Juliano Alves',
   handle: 'julianofalves31',
-  role: 'Desenvolvedor Full-Stack, Engenharia de Software & Suporte de TI',
+  role: 'Desenvolvedor Full-Stack, IA Aplicada & Suporte de TI',
   location: 'Teresópolis, RJ',
   avatarUrl: `${import.meta.env.BASE_URL}avatar.png`,
   githubUrl: 'https://github.com/julianofalves31',
@@ -17,7 +17,7 @@ export const PROFILE = {
   email: 'julianofa.suporte@gmail.com',
   emailUrl: 'mailto:julianofa.suporte@gmail.com',
   summary:
-    'Mais de 10 anos de experiência em suporte de TI, implantação e gestão de sistemas para restaurantes e varejo. Fui além do suporte tradicional desenvolvendo aplicações web, soluções em C# e SQL Server e automações para resolver desafios operacionais de forma definitiva.',
+    'Mais de 10 anos de experiência em suporte de TI, implantação e gestão de sistemas para restaurantes e varejo. Fui além do suporte tradicional desenvolvendo aplicações web, soluções em C# e SQL Server, automações e fluxos de engenharia assistidos por IA e agentes autônomos para resolver desafios operacionais de forma definitiva.',
 };
 
 export const EXPERIENCE = [
@@ -116,21 +116,21 @@ export const PROJECTS = [
   {
     id: 'antigravity-setup',
     name: 'Antigravity Setup',
-    subtitle: 'Provisionamento e padronização de ambiente Windows',
+    subtitle: 'Ambiente Windows padronizado para desenvolvimento com agentes de IA',
     year: '2026',
     category: 'Automação & Dados',
     visibility: 'private',
     featured: false,
     primaryLanguage: 'Shell',
-    stack: ['PowerShell', 'Shell', 'Python', 'Git', 'GitHub CLI'],
+    stack: ['PowerShell', 'Antigravity IDE', 'MCP & Skills', 'Python', 'Git', 'GitHub CLI'],
     summary:
-      'Suite de scripts de backup e replicação rápida de ambiente de desenvolvimento Windows, cobrindo IDE, Git, GitHub CLI, Node.js e proteções globais contra vazamento de segredos.',
+      'Suite de scripts de backup e replicação rápida de ambiente de desenvolvimento Windows com agentes de IA, cobrindo Antigravity IDE, skills, regras globais de segurança, Git, GitHub CLI e Node.js.',
     problem:
-      'Reconfigurar máquinas de desenvolvimento manualmente gera inconsistências e aumenta o risco de exposição acidental de arquivos sensíveis.',
+      'Reconfigurar máquinas de desenvolvimento manualmente gera inconsistências entre ambientes, perde customizações de agentes/MCP e aumenta o risco de exposição acidental de arquivos sensíveis.',
     highlights: [
-      'Instalação e sincronização automatizada via PowerShell em novos computadores',
-      'Regras globais de Git com bloqueio preventivo de chaves, certificados e .env',
-      'Padronização de fluxo de versionamento semântico e releases no GitHub',
+      'Instalação e sincronização automatizada via PowerShell do ambiente completo e customizações de IA',
+      'Regras globais de governança para agentes e Git com bloqueio preventivo de chaves, certificados e .env',
+      'Padronização de fluxo de versionamento semântico (SemVer), Conventional Commits e releases no GitHub',
     ],
     githubUrl: null,
   },
@@ -262,18 +262,35 @@ export const PROJECTS = [
 
 export const SPECIALTIES = [
   {
+    id: 'ai',
+    title: 'IA Aplicada & Agentes Autônomos',
+    description:
+      'Uso prático de LLMs e agentes autônomos em todo o ciclo de desenvolvimento — da arquitetura ao deploy — com engenharia de contexto, integrações MCP, skills customizadas, regras de governança e validação automatizada.',
+    tools: [
+      'Antigravity IDE',
+      'Agentes & Skills',
+      'MCP',
+      'LLMs (Gemini / Claude)',
+      'Engenharia de Contexto',
+      'Automação & QA',
+    ],
+  },
+  {
+    id: 'web',
     title: 'Aplicações Web Full-Stack',
     description:
       'Interfaces responsivas e backends estruturados com React, Next.js, TypeScript, Node.js e PostgreSQL, do catálogo ao checkout.',
     tools: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
   },
   {
+    id: 'pos',
     title: 'Integrações Comerciais & PDV',
     description:
       'Conectores e sistemas de apoio para operações de varejo e foodservice, incluindo delivery próprio, contingência fiscal e integração Colibri POS.',
     tools: ['Colibri CIS', 'Mercado Pago', 'Firebase', 'NFC-e / XML', 'Delivery Próprio'],
   },
   {
+    id: 'automation',
     title: 'Desktop C#, SQL & Automação',
     description:
       'Utilitários Windows em C#/.NET, consultas T-SQL em SQL Server e scripts PowerShell/Batch que eliminam trabalho manual no suporte e deploy.',

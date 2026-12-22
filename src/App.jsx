@@ -13,6 +13,8 @@ import {
   GraduationCap,
   FileText,
   MapPin,
+  Menu,
+  X,
 } from 'lucide-react';
 import {
   PROFILE,
@@ -57,6 +59,7 @@ export default function App() {
   const [visibilityFilter, setVisibilityFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const featuredProjects = useMemo(
     () => PROJECTS.filter((project) => project.featured),
@@ -92,21 +95,22 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1116] text-[#EDF2F7]">
+    <div className="min-h-screen overflow-x-clip bg-[#0E1116] text-[#EDF2F7]">
       {/* Navegação superior */}
-      <header className="sticky top-0 z-40 border-b border-[#263040] bg-[#0E1116]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <header className="sticky top-0 z-40 border-b border-[#263040] bg-[#0E1116]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-8 sm:py-4">
           <a
             href="#inicio"
-            className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#EDF2F7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B]"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-w-0 items-center gap-2.5 text-base font-semibold tracking-tight text-[#EDF2F7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 font-mono text-xs font-medium text-[#F59E0B]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 font-mono text-xs font-medium text-[#F59E0B]">
               JA
             </span>
-            <span>{PROFILE.shortName}</span>
+            <span className="truncate">{PROFILE.shortName}</span>
           </a>
 
-          <nav aria-label="Navegação principal" className="hidden items-center gap-7 sm:flex">
+          <nav aria-label="Navegação principal" className="hidden items-center gap-7 md:flex">
             <a
               href="#destaques"
               className="text-sm text-[#94A3B8] transition-colors hover:text-[#EDF2F7]"
@@ -139,12 +143,13 @@ export default function App() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-3 py-2 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+              aria-label="Perfil no LinkedIn"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-2.5 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:px-3"
             >
               <LinkedinIcon className="h-4 w-4 text-[#94A3B8]" />
               <span className="hidden sm:inline">LinkedIn</span>
@@ -153,82 +158,121 @@ export default function App() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-3.5 py-2 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+              aria-label="Perfil no GitHub"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-2.5 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:px-3.5"
             >
               <GithubIcon className="h-4 w-4 text-[#94A3B8]" />
-              <span>GitHub</span>
+              <span className="hidden sm:inline">GitHub</span>
             </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#263040] bg-[#151A22] text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
+
+        {/* Menu mobile */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Navegação mobile"
+            className="border-t border-[#263040] bg-[#0E1116] px-4 py-3 md:hidden"
+          >
+            <div className="flex flex-col gap-1">
+              {[
+                { href: '#destaques', label: 'Destaques' },
+                { href: '#projetos', label: 'Projetos' },
+                { href: '#trajetoria', label: 'Trajetória & Artigos' },
+                { href: '#especialidades', label: 'Especialidades' },
+                { href: '#contato', label: 'Contato' },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-md px-3 py-2.5 text-sm font-medium text-[#CBD5E1] transition-colors hover:bg-[#151A22] hover:text-[#EDF2F7]"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
       <main>
         {/* Hero assimétrico com grade técnica sutil */}
         <section id="inicio" className="blueprint-grid border-b border-[#263040]">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-            <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-7">
-                <h1 className="text-4xl font-bold tracking-tight text-[#EDF2F7] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-24">
+            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-10">
+              <div className="min-w-0 lg:col-span-7">
+                <h1 className="text-3xl font-bold tracking-tight text-[#EDF2F7] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
                   {PROFILE.name}
                 </h1>
-                <p className="mt-4 text-xl font-medium text-[#F59E0B] sm:text-2xl">
+                <p className="mt-3 text-lg font-medium text-[#F59E0B] sm:mt-4 sm:text-2xl">
                   {PROFILE.role}
                 </p>
-                <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+                <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[#94A3B8] sm:mt-5 sm:text-lg">
                   {PROFILE.summary}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                   <a
                     href="#projetos"
-                    className="inline-flex items-center gap-2 rounded-md bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#F59E0B] px-5 py-3 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:w-auto sm:py-2.5"
                   >
                     Explorar projetos
                     <ChevronRight className="h-4 w-4" />
                   </a>
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#151A22] px-5 py-2.5 text-sm font-medium text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
-                  >
-                    <GithubIcon className="h-4 w-4" />
-                    GitHub
-                  </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#151A22] px-5 py-2.5 text-sm font-medium text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
-                  >
-                    <LinkedinIcon className="h-4 w-4" />
-                    LinkedIn
-                  </a>
+                  <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-3.5">
+                    <a
+                      href={PROFILE.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#36445A] bg-[#151A22] px-4 py-2.5 text-sm font-medium text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:px-5"
+                    >
+                      <GithubIcon className="h-4 w-4" />
+                      GitHub
+                    </a>
+                    <a
+                      href={PROFILE.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#36445A] bg-[#151A22] px-4 py-2.5 text-sm font-medium text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:px-5"
+                    >
+                      <LinkedinIcon className="h-4 w-4" />
+                      LinkedIn
+                    </a>
+                  </div>
                 </div>
 
-                <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-[#263040] pt-6">
+                <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-4 gap-y-5 border-t border-[#263040] pt-6 sm:mt-12 sm:grid-cols-3 sm:gap-6">
                   <div>
                     <dt className="text-xs text-[#94A3B8]">Experiência em TI</dt>
-                    <dd className="mt-1 font-mono text-2xl font-medium text-[#EDF2F7]">
+                    <dd className="mt-1 font-mono text-xl font-medium text-[#EDF2F7] sm:text-2xl">
                       10+ anos
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-[#94A3B8]">Projetos ativos</dt>
-                    <dd className="mt-1 font-mono text-2xl font-medium text-[#EDF2F7]">
+                    <dd className="mt-1 font-mono text-xl font-medium text-[#EDF2F7] sm:text-2xl">
                       {PROJECTS.length}
                     </dd>
                   </div>
-                  <div>
+                  <div className="col-span-2 sm:col-span-1">
                     <dt className="text-xs text-[#94A3B8]">Base</dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-[#EDF2F7] leading-8">
+                    <dd className="mt-1 font-mono text-sm font-medium text-[#EDF2F7] sm:leading-8">
                       {PROFILE.location}
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="lg:col-span-5">
+              <div className="min-w-0 lg:col-span-5">
                 <StackMatrix
                   activeCategory={activeCategory}
                   onSelectCategory={handleSelectDomainFromHero}
@@ -489,7 +533,7 @@ export default function App() {
 
             <div className="mt-10 grid gap-6 lg:grid-cols-12">
               {/* Experiência e Formação */}
-              <div className="space-y-6 lg:col-span-7">
+              <div className="min-w-0 space-y-6 lg:col-span-7">
                 {EXPERIENCE.map((exp) => (
                   <article
                     key={exp.company}
@@ -549,7 +593,7 @@ export default function App() {
               </div>
 
               {/* Artigos e Posts no LinkedIn */}
-              <aside className="flex flex-col justify-between rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-7 lg:col-span-5">
+              <aside className="flex min-w-0 flex-col justify-between rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-7 lg:col-span-5">
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-medium text-[#F59E0B]">
                     <FileText className="h-4 w-4" />
@@ -664,19 +708,19 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <a
                     href={PROFILE.whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#F59E0B] px-5 py-3 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:w-auto sm:py-2.5"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Chamar no WhatsApp
                   </a>
                   <a
                     href={PROFILE.emailUrl}
-                    className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#0E1116] px-4 py-2.5 text-sm text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#36445A] bg-[#0E1116] px-4 py-3 text-sm text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:w-auto sm:py-2.5"
                   >
                     <Mail className="h-4 w-4 text-[#94A3B8]" />
                     Enviar e-mail
@@ -689,27 +733,27 @@ export default function App() {
                   href={PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
+                  className="group flex min-w-0 items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-                      <MessageCircle className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                      <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#2DD4BF]" />
                       <span>WhatsApp</span>
                     </div>
-                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7]">
+                    <p className="mt-1 truncate font-mono text-xs text-[#EDF2F7] sm:text-sm">
                       {PROFILE.whatsappDisplay}
                     </p>
                   </div>
                   <ExternalLink className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#EDF2F7]" />
                 </a>
 
-                <div className="flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5">
+                <div className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5">
                   <a href={PROFILE.emailUrl} className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-                      <Mail className="h-3.5 w-3.5 text-[#F59E0B]" />
+                      <Mail className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
                       <span>E-mail</span>
                     </div>
-                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7] hover:text-[#F59E0B]">
+                    <p className="mt-1 truncate font-mono text-xs text-[#EDF2F7] hover:text-[#F59E0B] sm:text-sm">
                       {PROFILE.email}
                     </p>
                   </a>
@@ -732,14 +776,14 @@ export default function App() {
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
+                  className="group flex min-w-0 items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-                      <LinkedinIcon className="h-3.5 w-3.5 text-[#94A3B8]" />
+                      <LinkedinIcon className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
                       <span>LinkedIn</span>
                     </div>
-                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7]">
+                    <p className="mt-1 truncate font-mono text-xs text-[#EDF2F7] sm:text-sm">
                       {PROFILE.linkedinLabel}
                     </p>
                   </div>
@@ -750,14 +794,14 @@ export default function App() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
+                  className="group flex min-w-0 items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-                      <GithubIcon className="h-3.5 w-3.5 text-[#94A3B8]" />
+                      <GithubIcon className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
                       <span>GitHub</span>
                     </div>
-                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7]">
+                    <p className="mt-1 truncate font-mono text-xs text-[#EDF2F7] sm:text-sm">
                       @{PROFILE.handle}
                     </p>
                   </div>

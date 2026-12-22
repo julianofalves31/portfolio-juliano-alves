@@ -35,13 +35,15 @@ export function StackMatrix({ activeCategory, onSelectCategory }) {
   return (
     <div className="rounded-lg border border-[#263040] bg-[#151A22] p-5 sm:p-6">
       <div className="flex items-center gap-4 border-b border-[#263040] pb-5">
-        <img
-          src={PROFILE.avatarUrl}
-          alt={PROFILE.name}
-          width={56}
-          height={56}
-          className="h-14 w-14 rounded-md border border-[#36445A] object-cover"
-        />
+        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#36445A] bg-[#0E1116]">
+          <img
+            src={PROFILE.avatarUrl}
+            alt={PROFILE.name}
+            width={56}
+            height={56}
+            className="h-full w-full scale-110 object-cover object-top"
+          />
+        </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#2DD4BF]" aria-hidden="true" />

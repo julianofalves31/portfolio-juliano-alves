@@ -4,7 +4,7 @@ export const PROFILE = {
   handle: 'julianofalves31',
   role: 'Desenvolvedor Full-Stack, Engenharia de Software & Suporte de TI',
   location: 'Teresópolis, RJ',
-  avatarUrl: '/avatar.png',
+  avatarUrl: `${import.meta.env.BASE_URL}avatar.png`,
   githubUrl: 'https://github.com/julianofalves31',
   linkedinUrl: 'https://www.linkedin.com/in/juliano-ferreira-alves-3a1817218/',
   linkedinLabel: 'in/juliano-ferreira-alves',

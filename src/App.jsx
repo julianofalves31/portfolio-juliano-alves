@@ -9,8 +9,20 @@ import {
   ChevronRight,
   Mail,
   MessageCircle,
+  Briefcase,
+  GraduationCap,
+  FileText,
+  MapPin,
 } from 'lucide-react';
-import { PROFILE, CATEGORIES, PROJECTS, SPECIALTIES } from './data/projects';
+import {
+  PROFILE,
+  CATEGORIES,
+  PROJECTS,
+  SPECIALTIES,
+  EXPERIENCE,
+  EDUCATION,
+  LINKEDIN_CONTENT,
+} from './data/projects';
 import { StackMatrix } from './components/StackMatrix';
 import { ProjectModal } from './components/ProjectModal';
 
@@ -91,7 +103,7 @@ export default function App() {
             <span className="flex h-7 w-7 items-center justify-center rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 font-mono text-xs font-medium text-[#F59E0B]">
               JA
             </span>
-            <span>{PROFILE.name}</span>
+            <span>{PROFILE.shortName}</span>
           </a>
 
           <nav aria-label="Navegação principal" className="hidden items-center gap-7 sm:flex">
@@ -106,6 +118,12 @@ export default function App() {
               className="text-sm text-[#94A3B8] transition-colors hover:text-[#EDF2F7]"
             >
               Projetos
+            </a>
+            <a
+              href="#trajetoria"
+              className="text-sm text-[#94A3B8] transition-colors hover:text-[#EDF2F7]"
+            >
+              Trajetória
             </a>
             <a
               href="#especialidades"
@@ -190,21 +208,21 @@ export default function App() {
 
                 <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-[#263040] pt-6">
                   <div>
+                    <dt className="text-xs text-[#94A3B8]">Experiência em TI</dt>
+                    <dd className="mt-1 font-mono text-2xl font-medium text-[#EDF2F7]">
+                      10+ anos
+                    </dd>
+                  </div>
+                  <div>
                     <dt className="text-xs text-[#94A3B8]">Projetos ativos</dt>
                     <dd className="mt-1 font-mono text-2xl font-medium text-[#EDF2F7]">
                       {PROJECTS.length}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#94A3B8]">Stack principal</dt>
+                    <dt className="text-xs text-[#94A3B8]">Base</dt>
                     <dd className="mt-1 font-mono text-sm font-medium text-[#EDF2F7] leading-8">
-                      TS / JS / C#
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-[#94A3B8]">Foco</dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-[#EDF2F7] leading-8">
-                      Web & PDV
+                      {PROFILE.location}
                     </dd>
                   </div>
                 </dl>
@@ -453,6 +471,141 @@ export default function App() {
                 })}
               </div>
             )}
+          </div>
+        </section>
+
+        {/* Experiência Profissional, Formação e Publicações no LinkedIn */}
+        <section id="trajetoria" className="border-b border-[#263040]">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#EDF2F7] sm:text-3xl">
+                Experiência, formação e artigos
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                Mais de uma década de atuação em suporte de TI e gestão de sistemas, aliada à
+                formação em engenharia de software e publicações técnicas no LinkedIn.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-12">
+              {/* Experiência e Formação */}
+              <div className="space-y-6 lg:col-span-7">
+                {EXPERIENCE.map((exp) => (
+                  <article
+                    key={exp.company}
+                    className="rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-7"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2 text-xs font-medium text-[#F59E0B]">
+                        <Briefcase className="h-4 w-4" />
+                        <span>Experiência profissional</span>
+                      </div>
+                      <span className="font-mono text-xs text-[#94A3B8]">{exp.period}</span>
+                    </div>
+
+                    <h3 className="mt-4 text-xl font-semibold text-[#EDF2F7]">{exp.role}</h3>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#CBD5E1]">
+                      <span>{exp.company}</span>
+                      <span className="inline-flex items-center gap-1 text-xs text-[#94A3B8]">
+                        <MapPin className="h-3.5 w-3.5" />
+                        {exp.location}
+                      </span>
+                    </div>
+
+                    <p className="mt-4 text-sm leading-relaxed text-[#94A3B8]">{exp.summary}</p>
+
+                    <ul className="mt-4 space-y-2 border-t border-[#263040] pt-4">
+                      {exp.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-[#94A3B8]"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+
+                <div className="rounded-lg border border-[#263040] bg-[#151A22] p-6">
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#2DD4BF]">
+                    <GraduationCap className="h-4 w-4" />
+                    <span>Formação acadêmica</span>
+                  </div>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {EDUCATION.map((edu) => (
+                      <div
+                        key={edu.course}
+                        className="rounded-md border border-[#263040] bg-[#0E1116] p-4"
+                      >
+                        <p className="text-sm font-semibold text-[#EDF2F7]">{edu.course}</p>
+                        <p className="mt-1 text-xs text-[#CBD5E1]">{edu.institution}</p>
+                        <p className="mt-2 font-mono text-xs text-[#64748B]">{edu.period}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Artigos e Posts no LinkedIn */}
+              <aside className="flex flex-col justify-between rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-7 lg:col-span-5">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#F59E0B]">
+                    <FileText className="h-4 w-4" />
+                    <span>Artigos & Publicações</span>
+                  </div>
+
+                  <h3 className="mt-4 text-xl font-semibold text-[#EDF2F7]">
+                    Conteúdo técnico no LinkedIn
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                    {LINKEDIN_CONTENT.description}
+                  </p>
+
+                  <div className="mt-6">
+                    <p className="text-xs font-medium text-[#CBD5E1]">
+                      Temas recorrentes nas publicações:
+                    </p>
+                    <ul className="mt-3 space-y-2.5">
+                      {LINKEDIN_CONTENT.topics.map((topic) => (
+                        <li
+                          key={topic}
+                          className="flex items-start gap-2.5 rounded-md border border-[#263040] bg-[#0E1116] px-3.5 py-2.5 text-xs leading-relaxed text-[#94A3B8]"
+                        >
+                          <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-7 flex flex-col gap-2.5 border-t border-[#263040] pt-5">
+                  <a
+                    href={PROFILE.linkedinArticlesUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-between rounded-md bg-[#F59E0B] px-4 py-2.5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <LinkedinIcon className="h-4 w-4" />
+                      Ler artigos no LinkedIn
+                    </span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={PROFILE.linkedinActivityUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-between rounded-md border border-[#36445A] bg-[#0E1116] px-4 py-2.5 text-sm text-[#EDF2F7] transition-colors hover:bg-[#1C232E]"
+                  >
+                    <span>Ver posts e atividades recentes</span>
+                    <ExternalLink className="h-4 w-4 text-[#94A3B8]" />
+                  </a>
+                </div>
+              </aside>
+            </div>
           </div>
         </section>
 

@@ -1,18 +1,63 @@
 export const PROFILE = {
-  name: 'Juliano Alves',
+  name: 'Juliano Ferreira Alves',
+  shortName: 'Juliano Alves',
   handle: 'julianofalves31',
-  role: 'Desenvolvedor Full-Stack & Automação de Sistemas',
-  location: 'Brasil',
+  role: 'Desenvolvedor Full-Stack, Engenharia de Software & Suporte de TI',
+  location: 'Teresópolis, RJ',
   avatarUrl: '/avatar.png',
   githubUrl: 'https://github.com/julianofalves31',
   linkedinUrl: 'https://www.linkedin.com/in/juliano-ferreira-alves-3a1817218/',
   linkedinLabel: 'in/juliano-ferreira-alves',
+  linkedinActivityUrl:
+    'https://www.linkedin.com/in/juliano-ferreira-alves-3a1817218/recent-activity/all/',
+  linkedinArticlesUrl:
+    'https://www.linkedin.com/in/juliano-ferreira-alves-3a1817218/recent-activity/articles/',
   whatsappDisplay: '+55 (21) 99202-1618',
   whatsappUrl: 'https://wa.me/5521992021618',
   email: 'julianofa.suporte@gmail.com',
   emailUrl: 'mailto:julianofa.suporte@gmail.com',
   summary:
-    'Construo aplicações web completas, integrações com sistemas de PDV e delivery, ferramentas desktop em C# e automações operacionais para ambientes Windows e SQL Server.',
+    'Mais de 10 anos de experiência em suporte de TI, implantação e gestão de sistemas para restaurantes e varejo. Fui além do suporte tradicional desenvolvendo aplicações web, soluções em C# e SQL Server e automações para resolver desafios operacionais de forma definitiva.',
+};
+
+export const EXPERIENCE = [
+  {
+    company: 'Bit Help Soluções em Tecnologia',
+    role: 'Supervisor de Suporte de TI',
+    period: 'Jan 2016 — Atual (10+ anos)',
+    location: 'Teresópolis, Rio de Janeiro',
+    summary:
+      'Liderança de suporte técnico a usuários, manutenção de sistemas comerciais, implantação e treinamento de equipes, com forte atuação em gestão de restaurantes e ambientes de PDV.',
+    highlights: [
+      'Desenvolvimento de ferramentas em C#, SQL Server e scripts de automação para eliminar gargalos recorrentes de suporte',
+      'Implantação, diagnóstico e sustentação de integrações de ponto de venda, fiscal (NFC-e/XML) e delivery',
+      'Treinamento operacional e apoio direto a gestores na otimização de rotinas do dia a dia',
+    ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    institution: 'Cruzeiro do Sul Virtual',
+    course: 'Engenharia de Sistemas (Systems Engineering)',
+    period: 'Jul 2025 — Mai 2029',
+  },
+  {
+    institution: 'Cruzeiro do Sul Virtual',
+    course: 'Engenharia de Software (Computer Software Engineering)',
+    period: 'Formação superior',
+  },
+];
+
+export const LINKEDIN_CONTENT = {
+  description:
+    'Compartilho no LinkedIn artigos técnicos, bastidores de projetos reais e reflexões práticas sobre suporte de TI, automação de rotinas, bancos de dados e desenvolvimento de software.',
+  topics: [
+    'Automação de suporte e rotinas operacionais com C#, PowerShell e Batch',
+    'Sistemas para restaurantes, PDV (Colibri) e canais de delivery próprio',
+    'Consultas SQL Server, organização fiscal (XML/NFC-e) e confiabilidade em produção',
+    'Transição do suporte técnico para a engenharia de software full-stack',
+  ],
 };
 
 export const CATEGORIES = [

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-canvas: #0E1116;
+  --color-surface: #151A22;
+  --color-elevated: #1C232E;
+  --color-line: #263040;
+  --color-line-strong: #36445A;
+  --color-ink: #EDF2F7;
+  --color-muted: #94A3B8;
+  --color-dim: #64748B;
+  --color-amber-accent: #F59E0B;
+  --color-teal-accent: #2DD4BF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(38, 48, 64, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 48, 64, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

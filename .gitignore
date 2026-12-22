@@ -1,0 +1,51 @@
+# Dependências e builds
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Credenciais, segredos e certificados
+secrets.*
+credentials.*
+senhas.*
+passwords.*
+tokens.*
+logins.*
+*service-account*.json
+*firebase-adminsdk*.json
+*client_secret*.json
+.npmrc
+.pypirc
+.netrc
+*.pfx
+*.p12
+*.key
+*.pem
+*.p8
+*.jks
+*.keystore
+*.ppk
+*.kdbx
+id_rsa*
+id_ed25519*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.local

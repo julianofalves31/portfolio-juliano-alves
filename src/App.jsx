@@ -1,0 +1,524 @@
+import { useMemo, useState } from 'react';
+import {
+  ExternalLink,
+  Lock,
+  Globe,
+  Code2,
+  Copy,
+  Check,
+  ChevronRight,
+} from 'lucide-react';
+import { PROFILE, CATEGORIES, PROJECTS, SPECIALTIES } from './data/projects';
+import { StackMatrix } from './components/StackMatrix';
+import { ProjectModal } from './components/ProjectModal';
+
+function GithubIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
+}
+
+export default function App() {
+  const [activeCategory, setActiveCategory] = useState('Todos');
+  const [visibilityFilter, setVisibilityFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [copiedGithub, setCopiedGithub] = useState(false);
+
+  const featuredProjects = useMemo(
+    () => PROJECTS.filter((project) => project.featured),
+    [],
+  );
+
+  const filteredProjects = useMemo(() => {
+    return PROJECTS.filter((project) => {
+      const matchesCategory =
+        activeCategory === 'Todos' || project.category === activeCategory;
+      const matchesVisibility =
+        visibilityFilter === 'all' || project.visibility === visibilityFilter;
+      return matchesCategory && matchesVisibility;
+    });
+  }, [activeCategory, visibilityFilter]);
+
+  const handleSelectDomainFromHero = (category) => {
+    setActiveCategory(category);
+    const catalog = document.getElementById('projetos');
+    if (catalog) {
+      catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleCopyGithub = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.githubUrl);
+      setCopiedGithub(true);
+      setTimeout(() => setCopiedGithub(false), 2200);
+    } catch {
+      window.open(PROFILE.githubUrl, '_blank', 'noreferrer');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0E1116] text-[#EDF2F7]">
+      {/* Navegação superior */}
+      <header className="sticky top-0 z-40 border-b border-[#263040] bg-[#0E1116]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+          <a
+            href="#inicio"
+            className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#EDF2F7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B]"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 font-mono text-xs font-medium text-[#F59E0B]">
+              JA
+            </span>
+            <span>{PROFILE.name}</span>
+          </a>
+
+          <nav aria-label="Navegação principal" className="hidden items-center gap-7 sm:flex">
+            <a
+              href="#destaques"
+              className="text-sm text-[#94A3B8] transition-colors hover:text-[#EDF2F7]"
+            >
+              Destaques
+            </a>
+            <a
+              href="#projetos"
+              className="text-sm text-[#94A3B8] transition-colors hover:text-[#EDF2F7]"
+            >
+              Projetos
+            </a>
+            <a
+              href="#especialidades"
+              className="text-sm text-[#94A3B8] transition-colors hover:text-[#EDF2F7]"
+            >
+              Especialidades
+            </a>
+            <a
+              href="#contato"
+              className="text-sm text-[#94A3B8] transition-colors hover:text-[#EDF2F7]"
+            >
+              Contato
+            </a>
+          </nav>
+
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-3.5 py-2 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+          >
+            <GithubIcon className="h-4 w-4 text-[#94A3B8]" />
+            <span>GitHub</span>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        {/* Hero assimétrico com grade técnica sutil */}
+        <section id="inicio" className="blueprint-grid border-b border-[#263040]">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+            <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-7">
+                <h1 className="text-4xl font-bold tracking-tight text-[#EDF2F7] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+                  {PROFILE.name}
+                </h1>
+                <p className="mt-4 text-xl font-medium text-[#F59E0B] sm:text-2xl">
+                  {PROFILE.role}
+                </p>
+                <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+                  {PROFILE.summary}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <a
+                    href="#projetos"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                  >
+                    Explorar projetos
+                    <ChevronRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#151A22] px-5 py-2.5 text-sm font-medium text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                  >
+                    <GithubIcon className="h-4 w-4" />
+                    Abrir perfil no GitHub
+                  </a>
+                </div>
+
+                <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-[#263040] pt-6">
+                  <div>
+                    <dt className="text-xs text-[#94A3B8]">Projetos ativos</dt>
+                    <dd className="mt-1 font-mono text-2xl font-medium text-[#EDF2F7]">
+                      {PROJECTS.length}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-[#94A3B8]">Stack principal</dt>
+                    <dd className="mt-1 font-mono text-sm font-medium text-[#EDF2F7] leading-8">
+                      TS / JS / C#
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-[#94A3B8]">Foco</dt>
+                    <dd className="mt-1 font-mono text-sm font-medium text-[#EDF2F7] leading-8">
+                      Web & PDV
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="lg:col-span-5">
+                <StackMatrix
+                  activeCategory={activeCategory}
+                  onSelectCategory={handleSelectDomainFromHero}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Cases em Destaque (2026) */}
+        <section id="destaques" className="border-b border-[#263040]">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#EDF2F7] sm:text-3xl">
+                Projetos em destaque
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                Sistemas mais recentes desenvolvidos para operação real em produção. Por serem
+                repositórios privados, são apresentados como cases técnicos detalhados.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              {featuredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className="flex flex-col justify-between rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-7"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs text-[#94A3B8]">
+                        {project.category} / {project.year}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded border border-[#F59E0B]/25 bg-[#F59E0B]/10 px-2.5 py-0.5 font-mono text-xs text-[#F59E0B]">
+                        <Lock className="h-3 w-3" />
+                        Case privado
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-2xl font-semibold text-[#EDF2F7]">
+                      {project.name}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[#CBD5E1]">
+                      {project.subtitle}
+                    </p>
+                    <p className="mt-3.5 text-sm leading-relaxed text-[#94A3B8]">
+                      {project.summary}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded border border-[#263040] bg-[#0E1116] px-2.5 py-1 font-mono text-xs text-[#CBD5E1]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-7 flex items-center justify-between border-t border-[#263040] pt-5">
+                    <span className="font-mono text-xs text-[#64748B]">
+                      Linguagem principal: {project.primaryLanguage}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F59E0B] transition-colors hover:text-[#FBBF24] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B]"
+                    >
+                      Ver detalhes do case
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Catálogo Completo de Projetos */}
+        <section id="projetos" className="border-b border-[#263040]">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-xl">
+                <h2 className="text-2xl font-semibold tracking-tight text-[#EDF2F7] sm:text-3xl">
+                  Catálogo de projetos
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                  Todos os repositórios ativos do GitHub organizados por área técnica, reunindo
+                  código aberto e cases privados.
+                </p>
+              </div>
+
+              {/* Filtro de visibilidade */}
+              <div
+                className="inline-flex self-start rounded-md border border-[#263040] bg-[#151A22] p-1"
+                role="group"
+                aria-label="Filtrar por visibilidade"
+              >
+                {[
+                  { id: 'all', label: 'Todos' },
+                  { id: 'public', label: 'Públicos' },
+                  { id: 'private', label: 'Cases privados' },
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setVisibilityFilter(opt.id)}
+                    className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+                      visibilityFilter === opt.id
+                        ? 'bg-[#1C232E] text-[#EDF2F7]'
+                        : 'text-[#94A3B8] hover:text-[#EDF2F7]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Filtro por categoria */}
+            <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filtrar por área">
+              {CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveCategory(category)}
+                    className={`rounded-md border px-3.5 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] ${
+                      isActive
+                        ? 'border-[#F59E0B] bg-[#F59E0B]/12 text-[#F59E0B]'
+                        : 'border-[#263040] bg-[#151A22] text-[#94A3B8] hover:border-[#36445A] hover:text-[#EDF2F7]'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+
+            {filteredProjects.length === 0 ? (
+              <div className="mt-10 rounded-lg border border-[#263040] bg-[#151A22] p-8 text-center">
+                <p className="text-sm text-[#94A3B8]">
+                  Nenhum projeto encontrado com a combinação atual de filtros.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory('Todos');
+                    setVisibilityFilter('all');
+                  }}
+                  className="mt-4 rounded-md border border-[#36445A] px-4 py-2 text-sm text-[#EDF2F7] hover:bg-[#1C232E]"
+                >
+                  Limpar filtros
+                </button>
+              </div>
+            ) : (
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredProjects.map((project) => {
+                  const isPrivate = project.visibility === 'private';
+
+                  return (
+                    <article
+                      key={project.id}
+                      className="flex flex-col justify-between rounded-lg border border-[#263040] bg-[#151A22] p-5 transition-colors hover:border-[#36445A]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs text-[#64748B]">{project.year}</span>
+                          <span
+                            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] ${
+                              isPrivate
+                                ? 'bg-[#F59E0B]/10 text-[#F59E0B]'
+                                : 'bg-[#2DD4BF]/10 text-[#2DD4BF]'
+                            }`}
+                          >
+                            {isPrivate ? (
+                              <Lock className="h-3 w-3" />
+                            ) : (
+                              <Globe className="h-3 w-3" />
+                            )}
+                            {isPrivate ? 'Privado' : 'Público'}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-3 text-lg font-semibold text-[#EDF2F7]">
+                          {project.name}
+                        </h3>
+                        <p className="mt-1 text-xs font-medium text-[#CBD5E1]">
+                          {project.subtitle}
+                        </p>
+                        <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] line-clamp-3">
+                          {project.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.stack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded border border-[#263040] bg-[#0E1116] px-2 py-0.5 font-mono text-[11px] text-[#94A3B8]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between border-t border-[#263040] pt-4">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProject(project)}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#EDF2F7] transition-colors hover:text-[#F59E0B]"
+                          >
+                            Ver detalhes
+                            <ChevronRight className="h-3.5 w-3.5" />
+                          </button>
+
+                          {project.githubUrl ? (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#2DD4BF] transition-colors hover:text-[#5EEAD4]"
+                            >
+                              Código
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          ) : (
+                            <span className="font-mono text-[11px] text-[#64748B]">
+                              Sob consulta
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Especialidades Técnicas */}
+        <section id="especialidades" className="border-b border-[#263040]">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#EDF2F7] sm:text-3xl">
+                Especialidades técnicas
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                Competências consolidadas diretamente nos projetos desenvolvidos — combinando
+                desenvolvimento web moderno com experiência prática em operações de varejo e TI.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {SPECIALTIES.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-lg border border-[#263040] bg-[#151A22] p-6"
+                >
+                  <Code2 className="h-5 w-5 text-[#F59E0B]" />
+                  <h3 className="mt-4 text-lg font-semibold text-[#EDF2F7]">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                    {item.description}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#263040] pt-4">
+                    {item.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded bg-[#0E1116] px-2 py-0.5 font-mono text-xs text-[#94A3B8]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contato */}
+        <section id="contato">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="flex flex-col justify-between gap-8 rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-10 lg:flex-row lg:items-center">
+              <div className="max-w-xl">
+                <h2 className="text-2xl font-semibold tracking-tight text-[#EDF2F7] sm:text-3xl">
+                  Vamos conversar sobre o próximo projeto
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                  Acompanhe os repositórios públicos, consulte cases técnicos ou entre em contato
+                  para projetos web, integrações com PDV e automação de processos.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24]"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  Visitar GitHub
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyGithub}
+                  className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#0E1116] px-4 py-2.5 text-sm text-[#EDF2F7] transition-colors hover:bg-[#1C232E]"
+                >
+                  {copiedGithub ? (
+                    <>
+                      <Check className="h-4 w-4 text-[#2DD4BF]" />
+                      Link copiado
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-[#94A3B8]" />
+                      Copiar link do GitHub
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-[#263040]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-6 text-xs text-[#64748B] sm:flex-row sm:items-center sm:px-8">
+          <p>
+            {PROFILE.name} — Portfólio gerado a partir dos repositórios em github.com/
+            {PROFILE.handle}
+          </p>
+          <p className="font-mono">React + Vite + Tailwind CSS</p>
+        </div>
+      </footer>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </div>
+  );
+}

@@ -5,6 +5,10 @@ export const PROFILE = {
   location: 'Brasil',
   avatarUrl: 'https://avatars.githubusercontent.com/u/58094452?v=4',
   githubUrl: 'https://github.com/julianofalves31',
+  whatsappDisplay: '+55 (21) 99202-1618',
+  whatsappUrl: 'https://wa.me/5521992021618',
+  email: 'julianofa.suporte@gmail.com',
+  emailUrl: 'mailto:julianofa.suporte@gmail.com',
   summary:
     'Construo aplicações web completas, integrações com sistemas de PDV e delivery, ferramentas desktop em C# e automações operacionais para ambientes Windows e SQL Server.',
 };

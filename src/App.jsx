@@ -7,6 +7,8 @@ import {
   Copy,
   Check,
   ChevronRight,
+  Mail,
+  MessageCircle,
 } from 'lucide-react';
 import { PROFILE, CATEGORIES, PROJECTS, SPECIALTIES } from './data/projects';
 import { StackMatrix } from './components/StackMatrix';
@@ -29,7 +31,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('Todos');
   const [visibilityFilter, setVisibilityFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
-  const [copiedGithub, setCopiedGithub] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const featuredProjects = useMemo(
     () => PROJECTS.filter((project) => project.featured),
@@ -54,13 +56,13 @@ export default function App() {
     }
   };
 
-  const handleCopyGithub = async () => {
+  const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.githubUrl);
-      setCopiedGithub(true);
-      setTimeout(() => setCopiedGithub(false), 2200);
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
-      window.open(PROFILE.githubUrl, '_blank', 'noreferrer');
+      window.location.href = PROFILE.emailUrl;
     }
   };
 
@@ -464,44 +466,99 @@ export default function App() {
         {/* Contato */}
         <section id="contato">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-            <div className="flex flex-col justify-between gap-8 rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-10 lg:flex-row lg:items-center">
-              <div className="max-w-xl">
-                <h2 className="text-2xl font-semibold tracking-tight text-[#EDF2F7] sm:text-3xl">
-                  Vamos conversar sobre o próximo projeto
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-                  Acompanhe os repositórios públicos, consulte cases técnicos ou entre em contato
-                  para projetos web, integrações com PDV e automação de processos.
-                </p>
+            <div className="rounded-lg border border-[#263040] bg-[#151A22] p-6 sm:p-10">
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                <div className="max-w-xl">
+                  <h2 className="text-2xl font-semibold tracking-tight text-[#EDF2F7] sm:text-3xl">
+                    Vamos conversar sobre o próximo projeto
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                    Entre em contato para projetos web, integrações com PDV, delivery próprio ou
+                    automação de processos.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={PROFILE.whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Chamar no WhatsApp
+                  </a>
+                  <a
+                    href={PROFILE.emailUrl}
+                    className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#0E1116] px-4 py-2.5 text-sm text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                  >
+                    <Mail className="h-4 w-4 text-[#94A3B8]" />
+                    Enviar e-mail
+                  </a>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="mt-8 grid gap-4 border-t border-[#263040] pt-6 sm:grid-cols-3">
+                <a
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                      <MessageCircle className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                      <span>WhatsApp</span>
+                    </div>
+                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7]">
+                      {PROFILE.whatsappDisplay}
+                    </p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#EDF2F7]" />
+                </a>
+
+                <div className="flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5">
+                  <a href={PROFILE.emailUrl} className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                      <Mail className="h-3.5 w-3.5 text-[#F59E0B]" />
+                      <span>E-mail</span>
+                    </div>
+                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7] hover:text-[#F59E0B]">
+                      {PROFILE.email}
+                    </p>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="shrink-0 rounded border border-[#263040] p-1.5 text-[#94A3B8] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] hover:text-[#EDF2F7]"
+                    aria-label="Copiar e-mail"
+                    title={copiedEmail ? 'E-mail copiado' : 'Copiar e-mail'}
+                  >
+                    {copiedEmail ? (
+                      <Check className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                  </button>
+                </div>
+
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0E1116] transition-colors hover:bg-[#FBBF24]"
+                  className="group flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
                 >
-                  <GithubIcon className="h-4 w-4" />
-                  Visitar GitHub
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                      <GithubIcon className="h-3.5 w-3.5 text-[#94A3B8]" />
+                      <span>GitHub</span>
+                    </div>
+                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7]">
+                      @{PROFILE.handle}
+                    </p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#EDF2F7]" />
                 </a>
-                <button
-                  type="button"
-                  onClick={handleCopyGithub}
-                  className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#0E1116] px-4 py-2.5 text-sm text-[#EDF2F7] transition-colors hover:bg-[#1C232E]"
-                >
-                  {copiedGithub ? (
-                    <>
-                      <Check className="h-4 w-4 text-[#2DD4BF]" />
-                      Link copiado
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-[#94A3B8]" />
-                      Copiar link do GitHub
-                    </>
-                  )}
-                </button>
               </div>
             </div>
           </div>

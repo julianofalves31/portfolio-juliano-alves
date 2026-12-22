@@ -5,6 +5,8 @@ export const PROFILE = {
   location: 'Brasil',
   avatarUrl: 'https://avatars.githubusercontent.com/u/58094452?v=4',
   githubUrl: 'https://github.com/julianofalves31',
+  linkedinUrl: 'https://www.linkedin.com/in/juliano-ferreira-alves-3a1817218/',
+  linkedinLabel: 'in/juliano-ferreira-alves',
   whatsappDisplay: '+55 (21) 99202-1618',
   whatsappUrl: 'https://wa.me/5521992021618',
   email: 'julianofa.suporte@gmail.com',

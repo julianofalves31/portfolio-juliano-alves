@@ -27,6 +27,19 @@ function GithubIcon({ className = 'h-4 w-4' }) {
   );
 }
 
+function LinkedinIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('Todos');
   const [visibilityFilter, setVisibilityFilter] = useState('all');
@@ -108,15 +121,26 @@ export default function App() {
             </a>
           </nav>
 
-          <a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-3.5 py-2 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
-          >
-            <GithubIcon className="h-4 w-4 text-[#94A3B8]" />
-            <span>GitHub</span>
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-3 py-2 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+            >
+              <LinkedinIcon className="h-4 w-4 text-[#94A3B8]" />
+              <span className="hidden sm:inline">LinkedIn</span>
+            </a>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-[#263040] bg-[#151A22] px-3.5 py-2 text-sm text-[#EDF2F7] transition-colors hover:border-[#36445A] hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+            >
+              <GithubIcon className="h-4 w-4 text-[#94A3B8]" />
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
       </header>
 
@@ -151,7 +175,16 @@ export default function App() {
                     className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#151A22] px-5 py-2.5 text-sm font-medium text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
                   >
                     <GithubIcon className="h-4 w-4" />
-                    Abrir perfil no GitHub
+                    GitHub
+                  </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-[#36445A] bg-[#151A22] px-5 py-2.5 text-sm font-medium text-[#EDF2F7] transition-colors hover:bg-[#1C232E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                  >
+                    <LinkedinIcon className="h-4 w-4" />
+                    LinkedIn
                   </a>
                 </div>
 
@@ -498,7 +531,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="mt-8 grid gap-4 border-t border-[#263040] pt-6 sm:grid-cols-3">
+              <div className="mt-8 grid gap-4 border-t border-[#263040] pt-6 sm:grid-cols-2 lg:grid-cols-4">
                 <a
                   href={PROFILE.whatsappUrl}
                   target="_blank"
@@ -541,6 +574,24 @@ export default function App() {
                     )}
                   </button>
                 </div>
+
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between gap-3 rounded-md border border-[#263040] bg-[#0E1116] px-4 py-3.5 transition-colors hover:border-[#36445A] hover:bg-[#1C232E]/60"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                      <LinkedinIcon className="h-3.5 w-3.5 text-[#94A3B8]" />
+                      <span>LinkedIn</span>
+                    </div>
+                    <p className="mt-1 truncate font-mono text-sm text-[#EDF2F7]">
+                      {PROFILE.linkedinLabel}
+                    </p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#EDF2F7]" />
+                </a>
 
                 <a
                   href={PROFILE.githubUrl}

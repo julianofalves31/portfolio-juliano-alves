@@ -16,6 +16,12 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+!.env.vps.example
+
+# Pacotes temporários de deploy na VPS
+deploy_vps_pacote/
+*.rdp
+*.token
 
 # Credenciais, segredos e certificados
 secrets.*
